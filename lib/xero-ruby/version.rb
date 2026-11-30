@@ -11,5 +11,5 @@ The version of the XeroOpenAPI document: 20.1.0
 =end
 
 module XeroRuby
-  VERSION = '18.5.0'
+  VERSION = '19.0.0'
 end

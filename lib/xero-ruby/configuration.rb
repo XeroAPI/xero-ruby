@@ -28,11 +28,12 @@ module XeroRuby
     # Defines base paths for seperate API's
     attr_accessor :accounting_url
     attr_accessor :asset_url
+    attr_accessor :payroll_au_url
+    attr_accessor :payroll_au_v2_url
+    attr_accessor :payroll_uk_url
+    attr_accessor :payroll_nz_url
     attr_accessor :project_url
     attr_accessor :files_url
-    attr_accessor :payroll_au_url
-    attr_accessor :payroll_nz_url
-    attr_accessor :payroll_uk_url
     attr_accessor :app_store_url
     attr_accessor :finance_url
     attr_accessor :account_data_url
@@ -148,11 +149,12 @@ module XeroRuby
       @token_url = 'https://identity.xero.com/connect'
       @accounting_url = 'https://api.xero.com/api.xro/2.0'
       @asset_url = 'https://api.xero.com/assets.xro/1.0'
+      @payroll_au_url = 'https://api.xero.com/payroll.xro/1.0/'
+      @payroll_au_v2_url = 'https://api.xero.com/payroll.xro/2.0/'
+      @payroll_uk_url = 'https://api.xero.com/payroll.xro/2.0/'
+      @payroll_nz_url = 'https://api.xero.com/payroll.xro/2.0/'
       @project_url = 'https://api.xero.com/projects.xro/2.0/'
       @files_url = 'https://api.xero.com/files.xro/1.0/'
-      @payroll_au_url = 'https://api.xero.com/payroll.xro/1.0/'
-      @payroll_nz_url = 'https://api.xero.com/payroll.xro/2.0/'
-      @payroll_uk_url = 'https://api.xero.com/payroll.xro/2.0/'
       @app_store_url = 'https://api.xero.com/appstore/2.0/'
       @finance_url = 'https://api.xero.com/finance.xro/1.0/'
       @account_data_url = 'https://api.xero.com/accountdata.xro/1.0/'
