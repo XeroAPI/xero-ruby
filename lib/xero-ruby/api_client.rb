@@ -80,6 +80,26 @@ module XeroRuby
       XeroRuby::AssetApi.new(self)
     end
 
+    def payroll_au_api
+      @config.base_url = @config.payroll_au_url
+      XeroRuby::PayrollAuApi.new(self)
+    end
+
+    def payroll_au_v2_api
+      @config.base_url = @config.payroll_au_v2_url
+      XeroRuby::PayrollAuV2Api.new(self)
+    end
+
+    def payroll_uk_api
+      @config.base_url = @config.payroll_uk_url
+      XeroRuby::PayrollUkApi.new(self)
+    end
+
+    def payroll_nz_api
+      @config.base_url = @config.payroll_nz_url
+      XeroRuby::PayrollNzApi.new(self)
+    end
+
     def project_api
       @config.base_url = @config.project_url
       XeroRuby::ProjectApi.new(self)
@@ -88,21 +108,6 @@ module XeroRuby
     def files_api
       @config.base_url = @config.files_url
       XeroRuby::FilesApi.new(self)
-    end
-
-    def payroll_au_api
-      @config.base_url = @config.payroll_au_url
-      XeroRuby::PayrollAuApi.new(self)
-    end
-
-    def payroll_nz_api
-      @config.base_url = @config.payroll_nz_url
-      XeroRuby::PayrollNzApi.new(self)
-    end
-    
-    def payroll_uk_api
-      @config.base_url = @config.payroll_uk_url
-      XeroRuby::PayrollUkApi.new(self)
     end
 
     def app_store_api
@@ -295,16 +300,18 @@ module XeroRuby
         method_base_url = @config.accounting_url
       when "AssetApi"
         method_base_url = @config.asset_url
-      when "FilesApi"
-        method_base_url = @config.files_url
       when "PayrollAuApi"
         method_base_url = @config.payroll_au_url
-      when "PayrollNzApi"
-        method_base_url = @config.payroll_nz_url
+      when "PayrollAuV2Api"
+        method_base_url = @config.payroll_au_v2_url
       when "PayrollUkApi"
         method_base_url = @config.payroll_uk_url
+      when "PayrollNzApi"
+        method_base_url = @config.payroll_nz_url
       when "ProjectApi"
         method_base_url = @config.project_url
+      when "FilesApi"
+        method_base_url = @config.files_url
       when "AppStoreApi"
         method_base_url = @config.app_store_url
       when "FinanceApi"
@@ -318,7 +325,7 @@ module XeroRuby
       end
 
       connection = Faraday.new(:url => method_base_url, :ssl => ssl_options) do |conn|
-        conn.options.params_encoder = Faraday::FlatParamsEncoder if api_client == "AccountDataApi"
+        conn.options.params_encoder = Faraday::FlatParamsEncoder if %w[ AccountDataApi ].include?(api_client)
         conn.request(:authorization, :basic, config.username, config.password)
         if opts[:header_params]["Content-Type"] == "multipart/form-data"
           conn.request :multipart
@@ -526,16 +533,18 @@ module XeroRuby
           XeroRuby::Accounting.const_get(return_type).build_from_hash(data)
         when 'AssetApi'
           XeroRuby::Assets.const_get(return_type).build_from_hash(data)
+        when 'PayrollAuApi'
+          XeroRuby::PayrollAu.const_get(return_type).build_from_hash(data)
+        when 'PayrollAuV2Api'
+          XeroRuby::PayrollAuV2.const_get(return_type).build_from_hash(data)
+        when 'PayrollUkApi'
+          XeroRuby::PayrollUk.const_get(return_type).build_from_hash(data)
+        when 'PayrollNzApi'
+          XeroRuby::PayrollNz.const_get(return_type).build_from_hash(data)
         when 'ProjectApi'
           XeroRuby::Projects.const_get(return_type).build_from_hash(data)
         when 'FilesApi'
           XeroRuby::Files.const_get(return_type).build_from_hash(data)
-        when 'PayrollAuApi'
-          XeroRuby::PayrollAu.const_get(return_type).build_from_hash(data)
-        when 'PayrollNzApi'
-          XeroRuby::PayrollNz.const_get(return_type).build_from_hash(data)
-        when 'PayrollUkApi'
-          XeroRuby::PayrollUk.const_get(return_type).build_from_hash(data)
         when 'AppStoreApi'
           XeroRuby::AppStore.const_get(return_type).build_from_hash(data)
         when 'FinanceApi'
