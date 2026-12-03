@@ -30,7 +30,7 @@ Name | Type | Description | Notes
 **timezone** | [**TimeZone**](TimeZone.md) |  | [optional] 
 **organisation_entity_type** | **String** | Organisation Entity Type | [optional] 
 **short_code** | **String** | A unique identifier for the organisation. Potential uses. | [optional] 
-**_class** | **String** | Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM) | [optional] 
+**_class** | **String** | Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM). This set may grow over time; treat unrecognised values as valid. | [optional] 
 **edition** | **String** | BUSINESS or PARTNER. Partner edition organisations are sold exclusively through accounting partners and have restricted functionality (e.g. no access to invoicing) | [optional] 
 **line_of_business** | **String** | Description of business type as defined in Organisation settings | [optional] 
 **addresses** | [**Array&lt;AddressForOrganisation&gt;**](AddressForOrganisation.md) | Address details for organisation – see Addresses | [optional] 
