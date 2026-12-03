@@ -169,31 +169,8 @@ module XeroRuby::Accounting
     # A unique identifier for the organisation. Potential uses.
     attr_accessor :short_code
     
-    # Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM)
+    # Organisation Classes describe which plan the Xero organisation is on (e.g. DEMO, TRIAL, PREMIUM). This set may grow over time; treat unrecognised values as valid.
     attr_accessor :_class
-    DEMO ||= "DEMO".freeze
-    TRIAL ||= "TRIAL".freeze
-    STARTER ||= "STARTER".freeze
-    STANDARD ||= "STANDARD".freeze
-    PREMIUM ||= "PREMIUM".freeze
-    PREMIUM_20 ||= "PREMIUM_20".freeze
-    PREMIUM_50 ||= "PREMIUM_50".freeze
-    PREMIUM_100 ||= "PREMIUM_100".freeze
-    LEDGER ||= "LEDGER".freeze
-    GST_CASHBOOK ||= "GST_CASHBOOK".freeze
-    NON_GST_CASHBOOK ||= "NON_GST_CASHBOOK".freeze
-    ULTIMATE ||= "ULTIMATE".freeze
-    LITE ||= "LITE".freeze
-    ULTIMATE_10 ||= "ULTIMATE_10".freeze
-    ULTIMATE_20 ||= "ULTIMATE_20".freeze
-    ULTIMATE_50 ||= "ULTIMATE_50".freeze
-    ULTIMATE_100 ||= "ULTIMATE_100".freeze
-    IGNITE ||= "IGNITE".freeze
-    GROW ||= "GROW".freeze
-    COMPREHENSIVE ||= "COMPREHENSIVE".freeze
-    SIMPLE ||= "SIMPLE".freeze
-    BASICLITE ||= "BASICLITE".freeze
-    ULTRA ||= "ULTRA".freeze
     
     # BUSINESS or PARTNER. Partner edition organisations are sold exclusively through accounting partners and have restricted functionality (e.g. no access to invoicing)
     attr_accessor :edition
@@ -489,8 +466,6 @@ module XeroRuby::Accounting
       return false unless sales_tax_period_validator.valid?(@sales_tax_period)
       organisation_entity_type_validator = EnumAttributeValidator.new('String', ["ACCOUNTING_PRACTICE", "COMPANY", "CHARITY", "CLUB_OR_SOCIETY", "INDIVIDUAL", "LOOK_THROUGH_COMPANY", "NOT_FOR_PROFIT", "PARTNERSHIP", "S_CORPORATION", "SELF_MANAGED_SUPERANNUATION_FUND", "SOLE_TRADER", "SUPERANNUATION_FUND", "TRUST", "PERSONAL", "SINGLEMEMBERLLC", "CCORPORATIONLLC", "PARTNERSHIPLLC", "SCORPORATIONLLC", "LLC", "NOTLLC", "UNSPECIFIED"])
       return false unless organisation_entity_type_validator.valid?(@organisation_entity_type)
-      _class_validator = EnumAttributeValidator.new('String', ["DEMO", "TRIAL", "STARTER", "STANDARD", "PREMIUM", "PREMIUM_20", "PREMIUM_50", "PREMIUM_100", "LEDGER", "GST_CASHBOOK", "NON_GST_CASHBOOK", "ULTIMATE", "LITE", "ULTIMATE_10", "ULTIMATE_20", "ULTIMATE_50", "ULTIMATE_100", "IGNITE", "GROW", "COMPREHENSIVE", "SIMPLE", "BASICLITE", "ULTRA"])
-      return false unless _class_validator.valid?(@_class)
       edition_validator = EnumAttributeValidator.new('String', ["BUSINESS", "PARTNER"])
       return false unless edition_validator.valid?(@edition)
       true
@@ -544,16 +519,6 @@ module XeroRuby::Accounting
         fail ArgumentError, "invalid value for \"organisation_entity_type\", must be one of #{validator.allowable_values}."
       end
       @organisation_entity_type = organisation_entity_type
-    end
-
-    # Custom attribute writer method checking allowed values (enum).
-    # @param [Object] _class Object to be assigned
-    def _class=(_class)
-      validator = EnumAttributeValidator.new('String', ["DEMO", "TRIAL", "STARTER", "STANDARD", "PREMIUM", "PREMIUM_20", "PREMIUM_50", "PREMIUM_100", "LEDGER", "GST_CASHBOOK", "NON_GST_CASHBOOK", "ULTIMATE", "LITE", "ULTIMATE_10", "ULTIMATE_20", "ULTIMATE_50", "ULTIMATE_100", "IGNITE", "GROW", "COMPREHENSIVE", "SIMPLE", "BASICLITE", "ULTRA"])
-      unless validator.valid?(_class)
-        fail ArgumentError, "invalid value for \"_class\", must be one of #{validator.allowable_values}."
-      end
-      @_class = _class
     end
 
     # Custom attribute writer method checking allowed values (enum).
