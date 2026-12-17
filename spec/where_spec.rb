@@ -66,6 +66,36 @@ describe XeroRuby::Where do
     let(:opts) { { a: range } }
 
     it { is_expected.to eq %{A >= DateTime(2020,02,01) AND A <= DateTime(2020,02,15)} }
+
+    describe "exclusive ranges" do
+      let(:range) { 100...200 }
+
+      it { is_expected.to eq %{A >= 100 AND A < 200} }
+    end
+
+    describe "exclusive date ranges" do
+      let(:range) { Date.parse('2026-01-01')...Date.parse('2026-02-01') }
+
+      it { is_expected.to eq %{A >= DateTime(2026,01,01) AND A < DateTime(2026,02,01)} }
+    end
+
+    describe "endless ranges" do
+      let(:range) { Range.new(Date.parse('2026-01-01'), nil) }
+
+      it { is_expected.to eq %{A >= DateTime(2026,01,01)} }
+    end
+
+    describe "beginless ranges" do
+      let(:range) { Range.new(nil, Date.parse('2026-02-01')) }
+
+      it { is_expected.to eq %{A <= DateTime(2026,02,01)} }
+    end
+
+    describe "beginless exclusive ranges" do
+      let(:range) { Range.new(nil, 200, true) }
+
+      it { is_expected.to eq %{A < 200} }
+    end
   end
 
   describe "operators starting with a dot" do
