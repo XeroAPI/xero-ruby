@@ -30,7 +30,13 @@ module XeroRuby
             "#{quoted_key} #{operator} #{quote_value(query)}"
           end
         when Range
-          "#{quoted_key} >= #{quote_value(value.first)} AND #{quoted_key} <= #{quote_value(value.last)}"
+          conditions = []
+          conditions << "#{quoted_key} >= #{quote_value(value.begin)}" unless value.begin.nil?
+          unless value.end.nil?
+            operator = value.exclude_end? ? '<' : '<='
+            conditions << "#{quoted_key} #{operator} #{quote_value(value.end)}"
+          end
+          conditions.join(' AND ')
         when /^\./
           "#{quoted_key}#{value}"
         else
